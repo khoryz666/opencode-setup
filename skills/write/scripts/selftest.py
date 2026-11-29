@@ -37,7 +37,7 @@ def main() -> None:
 
         groups = repeats([doc, odt])
         assert len(groups) == 1 and [loc for loc, _ in groups[0]] == [f"{doc}:4", f"{odt}#p1"], groups
-    print("write-docs selftest ok")
+    print("write selftest ok")
 
 
 if __name__ == "__main__":

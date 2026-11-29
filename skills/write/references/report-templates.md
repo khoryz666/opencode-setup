@@ -1,13 +1,16 @@
 # Report sentence templates
 
-The author's own patterns from the FYP1 report, grouped by function. Slots in
-[brackets] are filled from the source text, never invented.
+The author's own sentence patterns, grouped by function and sorted by purpose.
+Slots in [brackets] are filled from the source text, never invented.
 
 Load one section, not the file. Pick 3-6 patterns that match the paragraph you
 are writing, fill the slots, keep the author's nouns and terms, then check the
 result against `report-voice.md`.
 
-These templates come from what you wrote by hand in `doc/23ACB05662_FYP1.odt` (29 Nov), including the abstract, Ch1, the review in Ch2 and the implementation in Ch3. They are sorted by function and duplicates are merged. Words in [brackets] are slots. Each template is written in corrected grammar.
+Taken by hand from the author's 2026 final-year project report, covering the
+abstract, the introduction, the literature review and the implementation. Sorted
+by function, duplicates merged, grammar corrected. Each line is a slot pattern,
+not a fixed sentence.
 
 Rule for all text. Use no colons and no semicolons. Split the sentence instead.
 

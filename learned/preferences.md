@@ -14,10 +14,10 @@ committing.
 - Linux; bash and Python for repository scripts.
 
 ## Writing
-- Reports: formal academic English, citations preserved, no first person, no AI
-  filler.
-- Use the `write-docs` skill for ODT reports. Its report voice is measured
-  from the FYP1 report, not provisional.
+- Every visible sentence follows the `write` skill: short, concrete, no AI
+  filler, no colons or semicolons in prose.
+- Reports and ODT rewriting stay formal academic, citations preserved, no first
+  person, sentences from the report templates.
 
 ## Safety
 - Never commit secrets, `.env`, service passwords, memory, session logs or client

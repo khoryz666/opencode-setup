@@ -1,7 +1,10 @@
 # Report voice
 
-The author's voice, measured on `doc/23ACB05662_FYP1.odt` (209 paragraphs, 1,281
-sentences, 23,346 words, 300 citations). For sentences, use
+Measured on the author's own final-year project report (2026, 23,346 words, 209
+paragraphs, 1,281 sentences, 300 citations). The report describes a
+legal-document search system, so its vocabulary is software and evaluation
+terms. No AI-generated text was used. Re-measure with
+`scripts/style_profile.py` on any `.odt` report. For sentences, use
 `report-templates.md`.
 
 ## Numbers
