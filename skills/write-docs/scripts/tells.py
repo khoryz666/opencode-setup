@@ -16,13 +16,14 @@ from pathlib import Path
 from odt_lib import parse_block_markdown, prepare_blocks, read_odt, strip_markers
 from style_profile import AI_TELLS, CONTRACTIONS, FIRST_PERSON, SENTENCE_SPLIT
 
-BANNED = ["Moreover", "Furthermore", "Thus", "Hence", "In addition", "Additionally", "In conclusion"]
+BANNED = ["Moreover", "Thus", "Additionally", "In conclusion"]
 CHECKS = [(f"AI tell “{t}”", re.compile(rf"\b{re.escape(t)}\b", re.I)) for t in AI_TELLS] + [
     (f"connective “{c}”", re.compile(rf"\b{c}\b")) for c in BANNED] + [
     ("em dash", re.compile("—")), ("exclamation", re.compile(r"!(?!\[)")),
+    ("semicolon", re.compile(";")),
     ("first person", FIRST_PERSON), ("contraction", CONTRACTIONS),
     ("“There is/are” opener", re.compile(r"(?:^|(?<=[.!?]\s))There (?:is|are|was|were)\b"))]
-LONG = 45
+LONG = 35
 
 
 def blocks(path: Path) -> list[tuple[str, str, bool]]:

@@ -16,7 +16,8 @@ committing.
 ## Writing
 - Reports: formal academic English, citations preserved, no first person, no AI
   filler.
-- Use the `humanize` skill for ODT reports. Its voice profile is provisional.
+- Use the `write-docs` skill for ODT reports. Its report voice is measured
+  from the FYP1 report, not provisional.
 
 ## Safety
 - Never commit secrets, `.env`, service passwords, memory, session logs or client

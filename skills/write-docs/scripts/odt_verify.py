@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compare an original ODT with a humanized copy.
+"""Compare an original ODT with a rewritten copy.
 
 Checks structure, read-only blocks and citation counts. Optional --pdf asks
 LibreOffice to render the new file so it can be inspected visually.

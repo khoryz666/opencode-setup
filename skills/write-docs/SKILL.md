@@ -1,9 +1,10 @@
 ---
 name: write-docs
 description: >-
-  Short, plain, purpose-first docs and copy; keep docs, plans and code aligned.
-  Use for READMEs, changelogs, plans, PR bodies, release notes, page text, or
-  "shorten/simplify/align these docs".
+  Short, plain, purpose-first docs and copy, plus long-form reports and academic
+  prose. Use for READMEs, changelogs, plans, PR bodies, release notes, page text,
+  "shorten/simplify/align these docs", or "humanize", "sound like me", "rewrite
+  in my voice", "remove AI tells" and .odt reports.
 ---
 
 # write-docs
@@ -13,6 +14,16 @@ description: >-
 - Purpose first: what it is for → how to use → how to build/change.
 - Follow the repo's format; no author names, hashes, history or AI attribution.
 - Diagrams must stand alone.
+
+## Reports and academic prose
+
+Long-form reports, theses and academic prose use the author's measured voice,
+not the short-docs style above. Read `references/report-voice.md`, then fill the
+matching section of `references/report-templates.md` for each paragraph. Both
+are split by function, so load one section, not the file.
+
+For `.odt`, run the extract → edit → apply loop in `report-voice.md`; the
+scripts are `scripts/odt_*.py`, `scripts/tells.py`, `scripts/style_profile.py`.
 
 ## Decisions
 For a choice for the owner:

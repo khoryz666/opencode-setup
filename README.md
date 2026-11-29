@@ -44,8 +44,8 @@ skills (`opencode`, `report`, `browser`); ponytail is fetched from npm;
 ## Skills
 
 - **`commit`** — small conventional commits; apply review feedback one item at a time.
-- **`write-docs`** — concise docs; keep docs, plans and code aligned.
-- **`humanize`** — rewrite ODT reports; preserve citations and formatting.
+- **`write-docs`** — concise docs and copy; report/ODT rewriting in the author's
+  measured voice (`references/report-*.md`).
 - **`security-review`** — read-only security review before releases.
 - **`drawio`** — diagrams, mockups, posters and infographics.
 - **`zotero`** — audit a Zotero library against a report's citations; write JS for edits.

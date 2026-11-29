@@ -1,4 +1,4 @@
-"""Shared ODT parsing and rewriting helpers for the humanize skill.
+"""Shared ODT parsing and rewriting helpers for report rewriting.
 
 Standard library only. Paragraph IDs are document-order counters, so the
 extract and apply scripts assign the same IDs as long as the document structure

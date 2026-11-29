@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""End-to-end self-test for the ODT humanizer scripts."""
+"""End-to-end self-test for the ODT rewrite scripts."""
 
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ CONTENT = """<?xml version="1.0" encoding="UTF-8"?>
  <office:body><office:text>
   <text:h text:style-name="H1">Test heading</text:h>
   <text:p text:style-name="P1">This paragraph explains how the system indexes a folder of legal documents and why that matters to a small firm that searches its own files every day and reviews the result.</text:p>
-  <text:p text:style-name="P1">It keeps <text:span text:style-name="T1">bold text</text:span> and a citation [1] inside a paragraph that is deliberately long enough to be treated as prose by the extractor and the checker, and then verifies that the rebuilt document still contains both of them.</text:p>
+  <text:p text:style-name="P1">It keeps <text:span text:style-name="T1">bold text</text:span> and a citation [1] inside a paragraph that is deliberately long enough for the extractor to treat it as prose, then verifies the rebuilt document retains both of them unchanged.</text:p>
   <table:table table:name="Table1"><table:table-row><table:table-cell><text:p>table cell text</text:p></table:table-cell></table:table-row></table:table>
   <text:p text:style-name="P1">pub fn main() { let mut x = 1; x += 1; x += 2; x += 3; }</text:p>
  </office:text></office:body>
@@ -126,7 +126,7 @@ def main() -> None:
             for span in spans
         )
 
-        print("odt humanizer: ok")
+        print("odt rewrite: ok")
 
 
 if __name__ == "__main__":

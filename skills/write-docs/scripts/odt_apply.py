@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply an edited humanize Markdown file back into a new ODT.
+"""Apply an edited Markdown file back into a new ODT.
 
 The original file is never modified. Formatting spans referenced by
 {{rN}}...{{/rN}} markers are rebuilt with their original character styles.
