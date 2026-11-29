@@ -16,8 +16,8 @@ committing.
 ## Writing
 - Every visible sentence follows the `write` skill: short, concrete, no AI
   filler, no colons or semicolons in prose.
-- Reports and ODT rewriting stay formal academic, citations preserved, no first
-  person, sentences from the report templates.
+- Reports stay formal academic, citations preserved, no first person,
+  sentences from the report templates.
 
 ## Safety
 - Never commit secrets, `.env`, service passwords, memory, session logs or client

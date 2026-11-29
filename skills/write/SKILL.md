@@ -61,10 +61,10 @@ skill owns the words.
 function. Load one section, not the whole file. Pick 3-6 patterns per paragraph
 and fill the slots from the source text.
 
-For `.odt`, run the extract, edit and apply loop in `report-voice.md`. The
-scripts are `scripts/odt_extract.py`, `odt_apply.py`, `odt_verify.py`,
-`tells.py` and `style_profile.py`, in this skill's directory, using only the
-Python standard library. `<skill>` in a command means this skill's directory.
+For a draft, `scripts/tells.py` flags rule breaks and `scripts/style_profile.py`
+prints the measured numbers. Both read `.md`, `.txt` and `.odt`, skip tables,
+code and references, and use only the Python standard library. `<skill>` in a
+command means this skill's directory.
 
 ## Decisions
 

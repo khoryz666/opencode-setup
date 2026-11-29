@@ -1,7 +1,7 @@
 # Report voice
 
-Measured on the author's own final-year project report (2026, 23,346 words, 209
-paragraphs, 1,281 sentences, 300 citations). The report describes a
+Measured on the author's own final-year project report (2026, 21,326 words of
+prose, 171 paragraphs, 1,185 sentences, 251 citations). The report describes a
 legal-document search system, so its vocabulary is software and evaluation
 terms. No AI-generated text was used. Re-measure with
 `scripts/style_profile.py` on any `.odt` report. For sentences, use
@@ -57,31 +57,15 @@ terms. No AI-generated text was used. Re-measure with
 - For group reports, ask which sections are the user's.
 - Never mention AI, rewriting or "humanizing" in the report.
 
-## ODT workflow
+## Check and measure
 
-Standard library only; `<skill>` is this skill's directory.
+`python3 <skill>/scripts/tells.py DRAFT...` flags AI tells, banned connectives,
+semicolons, dashes, exclamation marks, first person and sentences over 35 words.
+`python3 <skill>/scripts/style_profile.py REPORT...` prints the same numbers this
+file records. Both read `.md`, `.txt` and `.odt`, skipping tables, code and
+reference entries. `<skill>` is this skill's directory.
 
-1. Extract: `python3 <skill>/scripts/odt_extract.py report.odt --out report.rewrite`
-   → `report.md` + `blocks.json`; original untouched.
-2. Rewrite `report.md`: edit only `rewrite=yes` blocks; keep block headers,
-   `{{rN}}…{{/rN}}` markers and one paragraph per line. Check the edits:
-   `python3 <skill>/scripts/tells.py report.rewrite/report.md` (AI tells, banned
-   connectives, semicolons, dashes, first person, sentences over 35 words); fix
-   or justify each hit.
-3. Apply:
-   `python3 <skill>/scripts/odt_apply.py report.odt report.rewrite/report.md report.rewrite/blocks.json --out report.rewritten.odt`
-   The original stays intact; a dropped marker or edited read-only block stops
-   it.
-4. Verify: `python3 <skill>/scripts/odt_verify.py report.odt report.rewritten.odt --pdf`
-   Check citation warnings and the word-count change.
-5. Report changed paragraphs, word delta, citation warnings and output path; do
-   not paste the report.
+Fix a hit, or leave it and say why. Re-run until only justified hits remain.
 
-Long reports: one chapter or 20 blocks at a time; apply after each batch. Every
-apply rebuilds from the original plus all current Markdown edits.
-
-Read-only: headings, <160 chars, captions, metadata, references, tables/text
-boxes, code, links/footnotes/frames.
-
-Refresh: `python3 <skill>/scripts/style_profile.py report.odt`; update this file
-if the numbers move.
+Refresh: run `style_profile.py` on newer reports and update the numbers above
+when they move.

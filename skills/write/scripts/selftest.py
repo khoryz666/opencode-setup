@@ -9,12 +9,16 @@ from pathlib import Path
 
 from facts import backing_numbers, unbacked
 from repeats import repeats
+from style_profile import profile
+from tells import tells
 
 DOC = """# 3.1 Results
 nDCG@10 rose to 0.419 on 34 queries, and 6,771 pairs were used (Table 4.2, Section 3.7.4) [12].
 Latency was 87 ms in 2026, see https://example.org/records/4595826 and 2 runs.
 The fine-tuned model is the default for every new index in the app.
 [3] A. Author, “Paper,” 2020, pp. 1234–1240.
+"""
+PROSE = """Moreover, the retrieval pipeline is the default for every new index in the app, and the team measured latency on 34 queries with 6,771 pairs across two runs before the release in 2026, which the results table records without any explanation of the configuration that produced them on that machine at that time.
 """
 ODT = ('<office:document-content xmlns:office="urn:oasis:names:tc:opendocument:xmlns:office:1.0" '
        'xmlns:text="urn:oasis:names:tc:opendocument:xmlns:text:1.0"><office:body><office:text>'
@@ -37,6 +41,14 @@ def main() -> None:
 
         groups = repeats([doc, odt])
         assert len(groups) == 1 and [loc for loc, _ in groups[0]] == [f"{doc}:4", f"{odt}#p1"], groups
+
+        prose = tmp / "draft.md"
+        prose.write_text(PROSE)
+        hits = tells(prose)
+        assert any("connective “Moreover”" in hit for hit in hits), hits
+        assert any("word sentence" in hit for hit in hits), hits
+        data = profile([prose], 20)
+        assert data["sentences"] and data["words"] > 40, data
     print("write selftest ok")
 
 

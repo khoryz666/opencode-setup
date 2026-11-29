@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Print a writing-style profile from ODT reports.
+"""Print a writing-style profile from your own documents.
 
-Run it on your own reports to refresh the voice profile in SKILL.md. It only
-reads prose blocks that the ODT extractor would be willing to rewrite.
+Run it on .md, .txt or .odt reports to refresh the voice numbers in
+references/report-voice.md.
 """
 
 from __future__ import annotations
@@ -14,11 +14,12 @@ import re
 import statistics
 from pathlib import Path
 
-from odt_lib import CITATION_RE, prepare_blocks, read_odt
+from doctext import paragraphs
 
 SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z“\"(])")
 FIRST_PERSON = re.compile(r"\b(I|we|our|us|my)\b")
 CONTRACTIONS = re.compile(r"\b\w+'(?:t|re|ve|ll|d|m)\b", re.IGNORECASE)
+CITATION_RE = re.compile(r"\[\d+(?:\s*,\s*\d+)*\]|\([A-Z][^()]{0,80}?\d{4}[a-z]?\)")
 CONNECTIVES = {
     "however": r"\bHowever\b",
     "therefore": r"\bTherefore\b",
@@ -44,20 +45,14 @@ AI_TELLS = [
 
 
 def profile(paths: list[Path], min_words: int) -> dict:
-    paragraphs: list[str] = []
+    bodies: list[str] = []
     for path in paths:
-        root, styles = read_odt(path)
-        blocks, _ = prepare_blocks(root, styles)
-        paragraphs.extend(
-            block.text
-            for block in blocks
-            if not block.hidden and not block.readonly and block.word_count >= min_words
-        )
+        bodies.extend(text for _, text in paragraphs(path) if len(text.split()) >= min_words)
 
-    text = " ".join(paragraphs)
+    text = " ".join(bodies)
     sentences = [
         sentence.strip()
-        for paragraph in paragraphs
+        for paragraph in bodies
         for sentence in SENTENCE_SPLIT.split(paragraph)
         if len(sentence.split()) >= 4
     ]
@@ -69,7 +64,7 @@ def profile(paths: list[Path], min_words: int) -> dict:
 
     return {
         "files": [str(path) for path in paths],
-        "paragraphs": len(paragraphs),
+        "paragraphs": len(bodies),
         "sentences": len(sentences),
         "words": len(text.split()),
         "sentence_length": {
@@ -99,7 +94,7 @@ def profile(paths: list[Path], min_words: int) -> dict:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("files", nargs="+", type=Path, help="one or more .odt reports")
+    parser.add_argument("files", nargs="+", type=Path, help="one or more .md, .txt or .odt files")
     parser.add_argument("--min-words", type=int, default=20, help="ignore shorter paragraphs")
     parser.add_argument("--json", action="store_true", help="print JSON instead of text")
     args = parser.parse_args()
