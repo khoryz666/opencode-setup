@@ -20,10 +20,9 @@ jobs:
         run: |
           python3 -m compileall -q skills
           python3 skills/drawio/scripts/selftest.py
-          python3 skills/humanize/scripts/selftest.py
+          python3 skills/write/scripts/selftest.py
           python3 skills/zotero/scripts/selftest.py
           python3 skills/commit/scripts/selftest.py
-          python3 skills/write-docs/scripts/selftest.py
           python3 skills/security-review/scripts/selftest.py
 
       - name: check layout
