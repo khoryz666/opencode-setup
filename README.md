@@ -32,7 +32,7 @@ skills (`opencode`, `report`, `browser`); ponytail is fetched from npm;
 | Path | What |
 |------|------|
 | `opencode.json` | Formatter, snapshots, compaction, permissions, ponytail. |
-| `cli.json` | Terminal theme: GitHub. |
+| `cli.json` | Terminal settings: ayu dark theme, sessions, tabs, diffs, alerts. |
 | `agents/tutor.md` | Tutor agent: explains and reviews, never edits. |
 | `commands/learn.md` | `/learn <task>` — one step at a time. |
 | `skills/` | Custom and vendored skills. |
