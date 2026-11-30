@@ -21,7 +21,12 @@ git clone git@github.com:khoryz666/opencode-setup.git ~/.config/opencode
 ```
 
 Update with `git -C ~/.config/opencode pull`. Credentials are not in git; run
-`opencode auth login` once.
+`opencode auth login` once. Source `env.sh` from your shell rc to get the
+versioned `EDITOR` setting:
+
+```bash
+echo '. ~/.config/opencode/env.sh' >> ~/.bashrc
+```
 
 A fresh install needs nothing outside this repo. OpenCode supplies its own
 skills (`opencode`, `report`, `browser`); ponytail is fetched from npm;
@@ -33,6 +38,7 @@ skills (`opencode`, `report`, `browser`); ponytail is fetched from npm;
 |------|------|
 | `opencode.json` | Formatter, snapshots, compaction, permissions, ponytail. |
 | `cli.json` | Terminal settings: ayu dark theme, sessions, tabs, diffs, alerts. |
+| `env.sh` | Shell environment: `EDITOR=hx`. |
 | `agents/tutor.md` | Tutor agent: explains and reviews, never edits. |
 | `commands/learn.md` | `/learn <task>` — one step at a time. |
 | `skills/` | Custom and vendored skills. |
