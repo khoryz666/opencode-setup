@@ -15,8 +15,7 @@
     "verbosity": "low",
     "image_preview": true,
     "tps": true,
-    "new_location": "launch",
-    "permissions": "autoaccept"
+    "new_location": "launch"
   },
   "tabs": {
     "mode": "auto",
