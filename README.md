@@ -55,6 +55,7 @@ skills (`opencode`, `report`, `browser`); ponytail is fetched from npm;
 - **`security-review`** — read-only security review before releases.
 - **`drawio`** — diagrams, mockups, posters and infographics.
 - **`zotero`** — audit a Zotero library against a report's citations; write JS for edits.
+- **`playwright-screenshot`** — drive a web app, take screenshots, prove a fix before/after.
 
 Vendored from Anthropic's Apache-2.0 skills, adapted for OpenCode; see `THIRD_PARTY.md`.
 

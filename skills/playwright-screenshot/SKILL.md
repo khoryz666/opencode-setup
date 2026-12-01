@@ -1,12 +1,12 @@
 ---
-name: playwright
+name: playwright-screenshot
 description: >-
   Drive a web app with Playwright (Python) on Linux: sign in, click through,
   screenshot, prove a fix before/after. Use for "take screenshots", "check it in
   the browser", "playwright".
 ---
 
-# playwright
+# playwright-screenshot
 
 `<skill>/scripts/pw` runs Python that has Playwright (system or pipx). `pwkit`
 uses the bundled browser, else system Chrome/Chromium.
