@@ -1,6 +1,9 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "plugins": ["@dietrichgebert/ponytail"],
+  "plugins": [
+    "@dietrichgebert/ponytail",
+    "opencode-websearch"
+  ],
   "formatter": true,
   "snapshots": true,
   "experimental": {
@@ -69,4 +72,7 @@
   "instructions": [
     "~/.config/opencode/learned/preferences.md"
   ]
+  "websearch": {
+    "provider": "native"
+  }
 }
