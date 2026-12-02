@@ -71,7 +71,7 @@
   ],
   "instructions": [
     "~/.config/opencode/learned/preferences.md"
-  ]
+  ],
   "websearch": {
     "provider": "native"
   }

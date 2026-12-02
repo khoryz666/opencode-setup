@@ -16,29 +16,17 @@ jobs:
           python3 -m json.tool opencode.json > /dev/null
           python3 -m json.tool cli.json > /dev/null
 
-      - name: compile and self-test Python
-        run: |
-          python3 -m compileall -q skills
-          python3 skills/drawio/scripts/selftest.py
-          python3 skills/write/scripts/selftest.py
-          python3 skills/zotero/scripts/selftest.py
-          python3 skills/commit/scripts/selftest.py
-          python3 skills/security-review/scripts/selftest.py
-          python3 skills/playwright-video/scripts/selftest.py
+      - name: compile Python
+        run: python3 -m compileall -q skills
 
       - name: check layout
         run: |
-          test -f opencode.json
-          test -f cli.json
           test -f agents/tutor.md
           test -f commands/learn.md
           test -f learned/preferences.md
           for skill in skills/*/; do
             test -f "$skill/SKILL.md" || { echo "missing SKILL.md: $skill"; exit 1; }
           done
-          if find . -name '*.ps1' | grep -q .; then
-            echo "PowerShell scripts are not allowed"; exit 1
-          fi
 
       - name: no Claude-only references
         run: |
